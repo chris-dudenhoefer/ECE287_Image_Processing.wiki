@@ -52,7 +52,7 @@ All of our other filters use kernel convolution to manipulate the image. Our cod
 				data_r[7:5]= (k[0]*q[7:5]+k[1]*q1[7:5]+k[2]*q2[7:5]+k[3]*q3[7:5]+k[4]*q4[7:5]+k[5]*q5[7:5]+k[6]*q6[7:5]+k[7]*q7[7:5]+k[8]*q8[7:5])/divide;
 				data_r[4:0]= 5'b11111;
 				end
-The kernel values are represented by the individual indices of a 9-bit long, 3-bit wide array used to temporarily store each 3-bit kernel value. This allows the kernel values to be interchanged based on user input.  
+The kernel values are represented in this formula by the individual indices of a 9-bit long, 3-bit wide array used to temporarily store each 3-bit kernel value. This allows the kernel values to be interchanged based on filter selection or user input.  
 
 The second part is responsible for retrieving the 3x3 image values surrounding the target pixel. It does so by determining the image address based on the propogation of x count and y count VGA values. This is where all nine memories are taken advantage of in order to access and multiply all nine indices of the kernel simultaneously.   
 
