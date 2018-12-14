@@ -1,4 +1,3 @@
-## Results
 When complete, our algorithm effectively stores and processes the image with the following filters:
 ### Identity
 ![](https://i.imgur.com/bhlHdb1.jpg)
