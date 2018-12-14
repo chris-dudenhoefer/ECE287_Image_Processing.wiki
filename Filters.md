@@ -16,7 +16,7 @@ If the input bits are set to the invert function then the following algorithm ex
 			
     end 
 
-Our filters piggyback off of the propagation of the x count and y count values from VGA, using these as indices for the specific address of memory from which to retrieve image data. The invert filter is able to execute using only one memory because it is a very straight forward computation. each value simply subtracts the stored image value from the maximum possible value for that particular color. When this is applied to each RGB value it inverts the image.
+Our filters piggyback off of the propagation of the x count and y count values from VGA, using these as indices for the specific address of memory from which to retrieve image data. The invert filter is able to execute using only one memory because it is a very straight forward computation that does not require parallel computing. each value simply subtracts the stored image value from the maximum possible value for that particular color. When this is applied to each RGB value it inverts the image.
 
 ## Kernel Convolution Implementation
 The all of our other filters use kernel convolution to manipulate the image. Our code for implementing kernel convolution has two parts. The first part is a series of statements that assign RGB values to the pixel currently being accessed by the memory. Each value has two parts. The first is a conditional that checks for overflow. If the kernel computation exceeds the maximum possible value, then it is simply assigned the maximum value. Otherwise it is assigned the value calculated by kernel convolution. 
