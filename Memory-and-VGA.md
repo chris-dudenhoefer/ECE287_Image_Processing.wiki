@@ -1,11 +1,13 @@
 ### Memory
 We used nine different on-board ROM to store one particular picture nine different times. Then we pull out color values of eight pixels which surround center by using different address instruction to the rest of eight different memories.
 using wire as output of memories.
-8-bit memory depth because the picture are 8-bit.
-41000 memory size determined by picture size.
+* 8-bit memory depth because the picture are 8-bit.
+* 41000 memory size determined by picture size (200x200).
 
 ![](https://i.imgur.com/RmFw5wxl.png)
 
+9 address registers are assigned values during convolution process (incremented by x_count and y_count values)
+To retrieve data from memory, address is inputted and corresponding data is assigned to 8-bit q value.
     ////////////////////////////////////Memory
 
     // addresses for all memories
@@ -31,7 +33,7 @@ using wire as output of memories.
         wire[7:0] q8;
     
     // memory module for retrieving image data from ROM
-        MEM myPic(addr,clk_25M,q);
+        MEM  myPic(addr,clk_25M,q);
         MEM1 myPic1(addr1,clk_25M,q1);
         MEM2 myPic2(addr2,clk_25M,q2);
         MEM3 myPic3(addr3,clk_25M,q3);
