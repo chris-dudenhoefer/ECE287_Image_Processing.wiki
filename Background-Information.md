@@ -1,14 +1,13 @@
-## Background Information
-### Basics of Image Processing
+## Basics of Image Processing
 When images are displayed on computer monitors they can be broken down into individual pixels. Color photos have three color values per pixel- Red, Green, and Blue. These three colors are combined in different intensities to create the full color spectrum. Image files at there basis are simply lists of values designating the intensity of a given color in a given pixel. So as such, in order to manipulate or process an image, all you do is perform various computations with the values that designate color intensity. 
 
-### Kernel Convolution
+## Kernel Convolution
 Kernel convolution is a method of image processing that involves manipulating the individual pixel values of an image by using an nxn "kernel" matrix (typically 3x3) to multiply corresponding values surrounding each pixel and then add them together and assign them to a particular pixel. The image below shows a kernel operation with a very simple kernel.
 
 ![](https://i.imgur.com/32VoQZ8.png)
 
 this operation equates to assigning the center index a value of (40\*0)+(42\*1)+(46\*0)+(46\*0)+(50\*0)+(55\*0)+(52\*0)+(56\*0)+(58\*0). 
-### Simple kernels
+## Simple kernels
 The most basic of all kernels is the identity matrix. When applied to an entire photo it returns the original photo. 
 
 ![](https://i.imgur.com/rjTJZwkb.png) 
