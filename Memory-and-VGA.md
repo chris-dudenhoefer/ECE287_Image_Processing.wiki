@@ -45,7 +45,7 @@ To retrieve data from memory, address is inputted and corresponding data is assi
         MEM8 myPic8(addr8,clk_25M,q8);`
 
 ### VGA
-The code for our VGA signal generator part is based largely on source code found online with minor adjustments to meet the resolution and size of our image. 
+The code for our VGA signal generator is based largely on source code found online with minor adjustments made to accommodate for the resolution and size of our image. 
 
 The 640x480 resolution of the screen necessitates a 25MHz clock, so a module that produces a clock at half the frequency of the 50 MHz on board clock is instantiated within this block of code.
 
