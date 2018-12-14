@@ -6,13 +6,10 @@ For our project we built an image processing algorithm capable of reading a 200x
 ## Background Information
 Kernel 
 
-## Features
-3 preset kernel convolution filters
-inversion filter implemented with RGB manipulation formula
-custom kernel filter with optional blur function
 ## Design
 
 ## Results
+
 
 
     
