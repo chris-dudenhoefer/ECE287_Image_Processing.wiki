@@ -160,7 +160,7 @@ We then used the following matlab script to convert the bitmap file into a .mif 
        else  begin vsync <= vsync;   end
     end 
 
-### Filters
+### Inverting Filter
 The filters were implemented using a finite state machine that applies the desired filter based on user input. 
 If the input bits are set to the invert function then the following algorithm executes:
 
@@ -179,13 +179,13 @@ If the input bits are set to the invert function then the following algorithm ex
     end 
 
 Our filters piggyback off of the propagation of the x count and y count values from VGA, using these as indexes for the specific address of memory from which to retrieve image data. The invert filter is able to execute using only one memory because it is a very straight forward computation. each value simply subtracts the stored image value from the maximum possible value for that particular color. When this is applied to each RGB value it inverts the image.
-***
+
+### Kernel Convolution Implementation
 The all of our other filters use kernel convolution to manipulate the image. Our code for implementing kernel convolution has two parts. The first part is a series of statements that assign RGB values to the pixel currently being accessed by the memory. Each value has two parts. The first is a conditional that checks for overflow. If the kernel computation exceeds the maximum possible value, then it is simply assigned the maximum value. Otherwise it is assigned the value calculated by kernel convolution. 
 
      else begin 						//executes kernel convolution algorithm during all other states
 		
-	 
-  if(((k[0]*q[1:0]+k[1]*q1[1:0]+k[2]*q2[1:0]+k[3]*q3[1:0]+k[4]*q4[1:0]+k[5]*q5[1:0]+k[6]*q6[1:0]+k[7]*q7[1:0]+k[8]*q8[1:0])/divide)>3)	begin 
+			if(((k[0]*q[1:0]+k[1]*q1[1:0]+k[2]*q2[1:0]+k[3]*q3[1:0]+k[4]*q4[1:0]+k[5]*q5[1:0]+k[6]*q6[1:0]+k[7]*q7[1:0]+k[8]*q8[1:0])/divide)>3)	begin 
 				data_b[7:6] = 2'd3;
 				data_b[5:0]= 6'b111111;
 				end 
@@ -214,9 +214,10 @@ The all of our other filters use kernel convolution to manipulate the image. Our
 				data_r[7:5]= (k[0]*q[7:5]+k[1]*q1[7:5]+k[2]*q2[7:5]+k[3]*q3[7:5]+k[4]*q4[7:5]+k[5]*q5[7:5]+k[6]*q6[7:5]+k[7]*q7[7:5]+k[8]*q8[7:5])/divide;
 				data_r[4:0]= 5'b11111;
 				end
-  
-the second part is responsible for setting up the kernel by determining the image address based on the propogation of x count and y count VGA values. This is where all nine memories are taken advantage of in order to access and multiply all nine indices of the kernel simultaneously. 
- 
+The kernel values are represented by the individual indices of a 9-bit long, 3-bit wide array used to temporarily store each 3-bit kernel value. This allows the kernel values to be interchanged based on user input.  
+
+The second part is responsible for retrieving the 3x3 image values surrounding the target pixel. It does so by determining the image address based on the propogation of x count and y count VGA values. This is where all nine memories are taken advantage of in order to access and multiply all nine indices of the kernel simultaneously.   
+
 			addr=(x_cnt-12)+(y_cnt+177)*10'd200-WIDTH-1;		//retrieves values at each kernel address from memory
 			addr1=(x_cnt-12)+(y_cnt+177)*10'd200-WIDTH;
 			addr2=(x_cnt-12)+(y_cnt+177)*10'd200-WIDTH+1;
@@ -227,9 +228,7 @@ the second part is responsible for setting up the kernel by determining the imag
 			addr7=(x_cnt-12)+(y_cnt+177)*10'd200+WIDTH;
 			addr8=(x_cnt-12)+(y_cnt+177)*10'd200+WIDTH+1;
 	
-		end
-
-the second part is responsible for setting up the kernel by determining the image address based on the propogation of x count and y count VGA values. This is where all nine memories are taken advantage of in order to access and multiply all nine indices of the kernel simultaneously. 
+		end 
 
 ## Results
 When complete, our algorithm effectively stores and processes the image with the following filters:
