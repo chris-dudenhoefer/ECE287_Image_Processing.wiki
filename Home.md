@@ -35,9 +35,13 @@ We then used the following matlab script to convert the bitmap file into a .mif 
     fclose(fid);
 
 ### Memory
+We used nine different on-board ROM to store one particular picture nine different times. Then we pull out color values of eight pixels which surround center by using different address instruction to the rest of eight different memories.
+using wire as output of memories.
+8-bit memory depth because the picture are 8-bit.
+41000 memory size determined by picture size.
 
 ![](https://i.imgur.com/RmFw5wxl.png)
- 
+
     ////////////////////////////////////Memory
 
     // addresses for all memories
@@ -74,6 +78,11 @@ We then used the following matlab script to convert the bitmap file into a .mif 
         MEM8 myPic8(addr8,clk_25M,q8);`
 
 ### VGA
+VGA signal generator part. 
+25MHZ clock speed determined by 640x480 resolution.
+using image width with horizontal and vertical counter to find image positions.
+
+
 
     ///////////////////////////////////////////////////////////////////////////////VGA
 
