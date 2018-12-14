@@ -45,10 +45,13 @@ To retrieve data from memory, address is inputted and corresponding data is assi
         MEM8 myPic8(addr8,clk_25M,q8);`
 
 ### VGA
-VGA signal generator part. 
-25MHZ clock speed determined by 640x480 resolution.
-using image width with horizontal and vertical counter to find image positions.
+The code for our VGA signal generator part is based largely on source code found online with minor adjustments to meet the resolution and size of our image. 
 
+The 640x480 resolution of the screen necessitates a 25MHz clock, so a module that produces a clock at half the frequency of the 50 MHz on board clock is instantiated within this block of code.
+
+The algorithm outputs x_count and y_count signals that are used to determine image positioning whenever the image is displayed elsewhere in the program.
+
+The horizontal and vertical sync outputs are necessary inputs for the computer monitor to track image position when displaying images.
 
 
     ///////////////////////////////////////////////////////////////////////////////VGA
@@ -68,7 +71,6 @@ using image width with horizontal and vertical counter to find image positions.
     reg [9:0] y_cnt;				//vertical counter
 
     frequency_divider_by2 my_fdb2(clk,rst,clk_25M); // generate VGA_clock
-
 
     parameter H_SYNC_END   = 96;     //h-sync end time
     parameter V_SYNC_END   = 2;      //V- sync end time
