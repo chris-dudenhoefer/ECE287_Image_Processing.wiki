@@ -65,10 +65,45 @@ and then used to following matlab script to convert the image into a .mif file t
 
 ![](https://i.imgur.com/RmFw5wxl.png)
 
+///////////////////////////////////////////////////////////////////////////////Memory
+ 
+ 
+    // addresses for all memories
+        reg [15:0] addr;
+         reg [15:0] addr1;
+          reg [15:0] addr2;
+           reg [15:0] addr3;
+            reg [15:0] addr4;
+             reg [15:0] addr5;
+              reg [15:0] addr6;
+               reg [15:0] addr7;
+                reg [15:0] addr8;
+				
+    // output for all memories
+        wire[7:0] q;
+        wire[7:0] q1;
+        wire[7:0] q2;
+        wire[7:0] q3;
+        wire[7:0] q4;
+        wire[7:0] q5;
+        wire[7:0] q6;
+        wire[7:0] q7;
+        wire[7:0] q8;
+    
+    // memory module for retrieving image data from ROM
+        MEM myPic(addr,clk_25M,q);
+        MEM1 myPic1(addr1,clk_25M,q1);
+        MEM2 myPic2(addr2,clk_25M,q2);
+        MEM3 myPic3(addr3,clk_25M,q3);
+        MEM4 myPic4(addr4,clk_25M,q4);
+        MEM5 myPic5(addr5,clk_25M,q5);
+        MEM6 myPic6(addr6,clk_25M,q6);
+        MEM7 myPic7(addr7,clk_25M,q7);
+        MEM8 myPic8(addr8,clk_25M,q8);
+
 ### VGA
 
-### Convolution 
-
+### Filters
 
 
 ## Results
