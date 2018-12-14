@@ -8,6 +8,7 @@ using wire as output of memories.
 
 9 address registers are assigned values during convolution process (incremented by x_count and y_count values)
 To retrieve data from memory, address is inputted and corresponding data is assigned to 8-bit q value.
+
     ////////////////////////////////////Memory
 
     // addresses for all memories
