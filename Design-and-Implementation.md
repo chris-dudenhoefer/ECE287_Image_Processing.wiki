@@ -194,3 +194,5 @@ The second part is responsible for retrieving the 3x3 image values surrounding t
 			addr8=(x_cnt-12)+(y_cnt+177)*10'd200+WIDTH+1;
 	
 		end 
+## State Machine
+In order to control
